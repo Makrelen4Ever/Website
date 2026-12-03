@@ -46,7 +46,7 @@ function createArtworkSection(category) {
     const anchor = document.createElement("div");
     const title = document.createElement("h1");
     const gallery = document.createElement("div");
-    const spacing = document.createElement("hr");
+    const spacing_end = document.createElement("hr");
 
     anchor.id = getCategoryId(category.name);
     title.className = "title";
@@ -76,7 +76,7 @@ function createArtworkSection(category) {
         gallery.append(container);
     });
 
-    section.append(anchor, title, gallery, spacing);
+    section.append(anchor, title, gallery, spacing_end);
     return section;
 }
 

@@ -65,7 +65,7 @@ html, body {
     height: 100%;
 
     display: grid;
-    grid-template-columns: auto auto auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 
     gap: 20px;
 }
@@ -82,8 +82,9 @@ html, body {
 .gallery_image {
     margin: auto;
 
-    max-width: 50%;
-    max-height: 50%;
+    width: 50%;
+    height: 50%;
+    object-fit: contain;
 
     scale: var(--default_size);
 
