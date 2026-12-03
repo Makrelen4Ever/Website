@@ -46,6 +46,7 @@ function createArtworkSection(category) {
     const anchor = document.createElement("div");
     const title = document.createElement("h1");
     const gallery = document.createElement("div");
+    const spacing = document.createElement("hr");
 
     anchor.id = getCategoryId(category.name);
     title.className = "title";
@@ -62,6 +63,7 @@ function createArtworkSection(category) {
         image.alt = getImageAlt(imagePath);
         image.loading = "lazy";
         image.decoding = "async";
+        image.className = "gallery_image"
         image.addEventListener("click", () => {
             const lightbox = document.querySelector(".image_lightbox");
             const lightboxImage = lightbox.querySelector(".lightbox_image");
@@ -74,7 +76,7 @@ function createArtworkSection(category) {
         gallery.append(container);
     });
 
-    section.append(anchor, title, gallery);
+    section.append(anchor, title, gallery, spacing);
     return section;
 }
 
