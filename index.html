@@ -3,200 +3,29 @@
     <head>
         <title>M4E</title>
         <link rel="stylesheet" href="main.css">
+        <script src="ArtworkGallery.js" defer></script>
+        <script src="OpenImage.js" defer></script>
     </head>
     <body>
-        <div class="background_color">
-        </div>
+        <div class="background_color"></div>
 
-        <div id="brutalism"></div>
-        <h1 class="title">
-            Brutalism
-        </h1>
+        <main id="artwork-sections" aria-label="Artworks">
+            <p id="gallery-status" role="status">Loading artworks...</p>
+        </main>
 
-        <div class="art_container">
-            <div class="image_container">
-                <img src="Artworks/Brutalism/Building_01.jpg">
-            </div>
-            
-            <div class="image_container">
-                <img src="Artworks/Brutalism/Building_03.jpg">
-            </div>
-
-            <div class="image_container">
-                <img src="Artworks/Brutalism/City_01.jpg">
-            </div>
-
-            <div class="image_container">
-                <img src="Artworks/Brutalism/City_02.jpg">
-            </div>
-
-            <div class="image_container">
-                <img src="Artworks/Brutalism/Facility_01.jpg">
-            </div>
-
-            <div class="image_container">
-                <img src="Artworks/Brutalism/Facility_02.jpg">
-            </div>
-
-            <div class="image_container">
-                <img src="Artworks/Brutalism/Interior_01.png">
-            </div>
-
-            <div class="image_container">
-                <img src="Artworks/Brutalism/Interior_02.jpg">
-            </div>
-            
-            <div class="image_container">
-                <img src="Artworks/Brutalism/Oil_01.png">
-            </div>
-
-            <div class="image_container">
-                <img src="Artworks/Brutalism/Oil_sea.jpg">
-            </div>
-
-            <div class="image_container">
-                <img src="Artworks/Brutalism/Weapon_01.jpg">
-            </div>
-
-            <div class="image_container">
-                <img src="Artworks/Brutalism/Concrete_water.png"">
-            </div>
-
-            <div class="image_container">
-                <img src="Artworks/Brutalism/Render_02.jpg"">
-            </div>
-        </div>
-
-        <div id="surrealism"></div>
-        <h1 class="title">
-            Surrealism
-        </h1>
-
-        <div class="art_container">
-            <div class="image_container">
-                <img src="Artworks/Surrealism/Back_01.jpg">
-            </div>
-            
-            <div class="image_container">
-                <img src="Artworks/Surrealism/Cables_01.jpg">
-            </div>
-            
-            <div class="image_container">
-                <img src="Artworks/Surrealism/Cables_02.jpg">
-            </div>
-                        
-            <div class="image_container">
-                <img src="Artworks/Surrealism/Flowers_01.jpg">
-            </div>
-      
-            <div class="image_container">
-                <img src="Artworks/Surrealism/Flowers_02.jpg">
-            </div>
-      
-            <div class="image_container">
-                <img src="Artworks/Surrealism/Hand_01.png">
-            </div>
-      
-            <div class="image_container">
-                <img src="Artworks/Surrealism/Moon_01.jpg">
-            </div>
-      
-            <div class="image_container">
-                <img src="Artworks/Surrealism/Portrait_01.webp">
-            </div>
-      
-            <div class="image_container">
-                <img src="Artworks/Surrealism/Rot_01.jpg"">
-            </div>
-            
-            <div class="image_container">
-                <img src="Artworks/Surrealism/Render_01.png"">
-            </div>
-
-            
-            <div class="image_container">
-                <img src="Artworks/Surrealism/Render_02.png"">
-            </div>
-
-            <div class="image_container">
-                <img src="Artworks/Surrealism/Render_04.png"">
-            </div>
-        </div>
-
-        <div id="inktober_2026"></div>
-        <h1 class="title">
-            Inktober 2026
-        </h1>
-
-        <div class="art_container">
-            <div class="image_container">
-                <img src="Artworks/Inktober_2026/Ogre.png">
-            </div>
-            
-            <div class="image_container">
-                <img src="Artworks/Inktober_2026/Panic.png">
-            </div>
-            
-            <div class="image_container">
-                <img src="Artworks/Inktober_2026/Stank.png">
-            </div>
-
-            <div class="image_container">
-                <img src="Artworks/Inktober_2026/Ram.png">
-            </div>
-            <div class="image_container">
-                <img src="Artworks/Inktober_2026/Mystical.png">
-            </div>
-
-            <div class="image_container">
-                <img src="Artworks/Inktober_2026/Rescue.png">
-            </div>
-
-            <div class="image_container">
-                <img src="Artworks/Inktober_2026/Contraption.png">
-            </div>
-
-            <div class="image_container">
-                <img src="Artworks/Inktober_2026/Beacon.jpg">
-            </div>
-        </div>
-
-        <div class="side_bar">
-            <a href="#brutalism">
-                <h1 class="ref_link">
-                    Brutalism
-                </h1>
-            </a>
-            <a href="#surrealism">
-                <h1 class="ref_link">
-                    Surrealism
-                </h1>
-            </a>
-            <a href="#inktober_2026">
-                <h1 class="ref_link">
-                    Inktober 2026
-                </h1>
-            </a>
+        <nav class="side_bar" id="side-bar" aria-label="Site navigation">
             <a href="https://www.instagram.com/makrelen4ever_/">
-                <h1 class="ref_link">
-                    Instagram
-                </h1>
+                <h1 class="ref_link">Instagram</h1>
             </a>
             <a href="mailto:contact@makrelen4ever.art">
-                <h1 class="ref_link">
-                    Mail
-                </h1>
+                <h1 class="ref_link">Mail</h1>
             </a>
-        </div>
+        </nav>
 
-        <div class="bottom">
-        </div>
+        <div class="bottom"></div>
 
         <dialog class="image_lightbox" aria-label="Expanded artwork">
             <img class="lightbox_image" alt="">
         </dialog>
-
-        <script src="OpenImage.js" defer></script>
-
     </body>
 </html>
