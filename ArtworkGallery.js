@@ -1,7 +1,3 @@
-const repositoryTreeUrl =
-    "https://api.github.com/repos/Makrelen4Ever/Website/git/trees/main?recursive=1";
-const rawImageBaseUrl =
-    "https://raw.githubusercontent.com/Makrelen4Ever/Website/main/";
 const supportedImageExtensions = new Set([".avif", ".gif", ".jpeg", ".jpg", ".png", ".webp"]);
 const preferredCategoryOrder = ["Brutalism", "Surrealism", "Inktober_2026"];
 
@@ -56,7 +52,7 @@ function createArtworkSection(category) {
     category.images.forEach((imagePath) => {
         const container = document.createElement("div");
         const image = document.createElement("img");
-        const imageUrl = `${rawImageBaseUrl}${encodeAssetPath(imagePath)}`;
+        const imageUrl = encodeAssetPath(imagePath);
 
         container.className = "image_container";
         image.src = imageUrl;
@@ -97,34 +93,32 @@ async function loadArtworkGallery() {
     const status = document.querySelector("#gallery-status");
 
     try {
-        const response = await fetch(repositoryTreeUrl, {
-            headers: { Accept: "application/vnd.github+json" },
-        });
+        const response = await fetch("artworks.json");
         if (!response.ok) {
-            throw new Error(`GitHub returned ${response.status} while loading the artwork list.`);
+            throw new Error(`Unable to load the artwork manifest (HTTP ${response.status}).`);
         }
 
-        const tree = await response.json();
-        if (tree.truncated) {
-            throw new Error("GitHub truncated the repository file list.");
+        const imagePaths = await response.json();
+        if (!Array.isArray(imagePaths)) {
+            throw new Error("The artwork manifest must contain an array of image paths.");
         }
 
         const categories = new Map();
-        tree.tree.forEach((entry) => {
-            if (entry.type !== "blob" || !entry.path.startsWith("Artworks/")) {
-                return;
+        imagePaths.forEach((imagePath) => {
+            if (typeof imagePath !== "string" || !imagePath.startsWith("Artworks/")) {
+                throw new Error("The artwork manifest contains an invalid image path.");
             }
-            if (!supportedImageExtensions.has(getImageExtension(entry.path))) {
+            if (!supportedImageExtensions.has(getImageExtension(imagePath))) {
                 return;
             }
 
-            const relativePath = entry.path.slice("Artworks/".length);
+            const relativePath = imagePath.slice("Artworks/".length);
             const separatorIndex = relativePath.indexOf("/");
             const categoryName = separatorIndex === -1
                 ? "Artworks"
                 : relativePath.slice(0, separatorIndex);
             const category = categories.get(categoryName) || { name: categoryName, images: [] };
-            category.images.push(entry.path);
+            category.images.push(imagePath);
             categories.set(categoryName, category);
         });
 

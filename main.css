@@ -18,7 +18,7 @@ html, body {
     --big_size: 2;
 
     --TextColor: #111111;
-    background-image: url(uiynbgrg_4K_Albedo.png);
+    background-image: url(Background.png);
     background-size: 100%;
     background-color: #111111;
 
@@ -82,8 +82,8 @@ html, body {
 .gallery_image {
     margin: auto;
 
-    width: 50%;
-    height: 50%;
+    max-width: 50%;
+    max-height: 50%;
     object-fit: contain;
 
     scale: var(--default_size);
@@ -92,6 +92,9 @@ html, body {
     animation-duration: 0.1s;
 
     filter: drop-shadow(0px 5px 5px);
+    filter: grayscale(100%);
+
+    background-color: white;
 }
 
 .gallery_image:hover {
@@ -101,6 +104,7 @@ html, body {
     animation-duration: 0.1s;
 
     cursor: pointer;
+    filter: grayscale(0%);
 }
 
 .image_lightbox {
